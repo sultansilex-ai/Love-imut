@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💖 Hadiah Spesial Untukmu 💖</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #ffe6fa 0%, #ffcce0 100%);
+            font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(255, 105, 180, 0.3);
+            text-align: center;
+            border: 4px dashed #ff69b4;
+            max-width: 90%;
+        }
+        h1 { color: #ff1493; margin-bottom: 10px; }
+        p { color: #666; font-size: 16px; line-height: 1.5; }
+        
+        .mascot {
+            font-size: 100px;
+            margin: 20px 0;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .mascot:hover { transform: rotate(10deg) scale(1.1); }
+        
+        .btn-gift {
+            background: linear-gradient(to right, #ff69b4, #ff1493);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 20, 147, 0.4);
+            transition: transform 0.2s;
+        }
+        .btn-gift:active { transform: scale(0.95); }
+        
+        .hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .heart-float {
+            position: absolute;
+            color: #ff69b4;
+            animation: float 4s linear infinite;
+            opacity: 0.6;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Efek Love Melayang di Background -->
+    <div class="hearts" id="hearts-container"></div>
+
+    <div class="card">
+        <h1>Hai Sayang! 💕</h1>
+        <p>Kamu dapat hadiah spesial dari Admin! <br>Klik boneka di bawah untuk membuka.</p>
+        
+        <div class="mascot" onclick="spawnHearts()">🐻</div>
+        
+        <button class="btn-gift" onclick="claimGift()">BUKA HADIAH SEKARANG 🎁</button>
+    </div>
+
+    <script>
+        // Buat love melayang otomatis
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart-float';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.getElementById('hearts-container').appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createFloatingHeart, 500);
+
+        function spawnHearts(e) {
+            for(let i=0; i<5; i++) {
+                const h = document.createElement('div');
+                h.innerHTML = '❤️';
+                h.style.position = 'absolute';
+                h.style.left = e.clientX + 'px';
+                h.style.top = e.clientY + 'px';
+                h.style.color = '#ff69b4';
+                h.style.fontSize = '20px';
+                h.style.transition = 'all 1s';
+                document.body.appendChild(h);
+                setTimeout(() => {
+                    h.style.transform = `translate(${Math.random()*100-50}px, -100px)`;
+                    h.style.opacity = 0;
+                }, 10);
+                setTimeout(() => h.remove(), 1000);
+            }
+        }
+
+        function claimGift() {
+            const btn = document.querySelector('.btn-gift');
+            btn.innerText = "Sedang Memproses... ✨";
+            btn.disabled = true;
+            
+            // Kirim sinyal ke server bahwa user sudah klik
+            fetch('/track', { method: 'POST' });
+
+            setTimeout(() => {
+                alert("🎉 Wah! Hadiahnya besar banget! \nTapi butuh konfirmasi Admin dulu ya~ \nTunggu sebentar ya~ 💕");
+                btn.innerText = "Menunggu Konfirmasi... 💕";
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
